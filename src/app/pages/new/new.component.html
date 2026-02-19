@@ -1,0 +1,53 @@
+<h2>Nueva Serie</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <!-- TITLE -->
+  <label>Título</label><br>
+  <input type="text" formControlName="title">
+
+  <div *ngIf="form.get('title')?.touched && form.get('title')?.invalid">
+    <small *ngIf="form.get('title')?.errors?.['required']">
+      El título es obligatorio
+    </small>
+    <small *ngIf="form.get('title')?.errors?.['minlength']">
+      Mínimo 3 caracteres
+    </small>
+  </div>
+
+  <br><br>
+
+  <!-- CHANNEL -->
+  <label>Canal</label><br>
+  <input type="text" formControlName="channel">
+
+  <div *ngIf="form.get('channel')?.touched && form.get('channel')?.invalid">
+    <small>El canal es obligatorio</small>
+  </div>
+
+  <br><br>
+
+  <!-- RATING -->
+  <label>Rating (0-10)</label><br>
+  <input type="number" formControlName="rating">
+
+  <div *ngIf="form.get('rating')?.touched && form.get('rating')?.invalid">
+    <small *ngIf="form.get('rating')?.errors?.['min']">
+      Valor mínimo 0
+    </small>
+    <small *ngIf="form.get('rating')?.errors?.['max']">
+      Valor máximo 10
+    </small>
+  </div>
+
+  <br><br>
+
+  <!-- BUTTON -->
+  <button type="submit" [disabled]="form.invalid">
+    Crear Serie
+  </button>
+
+</form>
+
+<!-- MENSAJE POST -->
+<p *ngIf="message">{{ message }}</p>
